@@ -1,0 +1,43 @@
+export enum DIALOGS {
+  CREATE_CARD = 'CreateCardDialog',
+  CONFIRM = 'ConfirmDialog',
+  ONBOARDING = 'OnboardingDialog',
+  UPSERT_SPACE = 'UpsertSpaceDialog',
+  UPSERT_LIST = 'UpsertListDialog',
+  CREATE_WORKSPACE = 'CreateWorkspaceDialog',
+  UPSERT_VIEW = 'UpsertViewDialog',
+  CREATE_CARD_TYPE = 'CreateCardType',
+  REMOVE_CARD_TYPE = 'RemoveCardType',
+  UPSERT_LIST_STAGE = 'UpsertListStage',
+  REMOVE_LIST_STAGE = 'RemoveListStage',
+  EDIT_LIST_STAGES = 'EditListStages',
+  SELECT_QUOTATION = 'SelectQuotationDialog',
+  SELECT_CONTACT = 'SelectContactDialog',
+  PREVIEW_PDF = 'PreviewPdfDialog',
+  FEEDBACK = 'FeedbackDialog',
+  IMPORT_CARDS = 'ImportCardsDialog',
+}
+
+export const DIALOG_WIDTHS = {
+  [DIALOGS.CREATE_CARD]: 700,
+  [DIALOGS.UPSERT_SPACE]: 400,
+  [DIALOGS.UPSERT_LIST]: 400,
+  [DIALOGS.UPSERT_VIEW]: 400,
+  [DIALOGS.CONFIRM]: 500,
+  [DIALOGS.ONBOARDING]: undefined,
+  [DIALOGS.CREATE_WORKSPACE]: undefined,
+  [DIALOGS.CREATE_CARD_TYPE]: 400,
+  [DIALOGS.REMOVE_CARD_TYPE]: 500,
+  [DIALOGS.UPSERT_LIST_STAGE]: 400,
+  [DIALOGS.REMOVE_LIST_STAGE]: 500,
+  [DIALOGS.EDIT_LIST_STAGES]: 400,
+  [DIALOGS.SELECT_QUOTATION]: 700,
+  [DIALOGS.PREVIEW_PDF]: 900,
+  [DIALOGS.FEEDBACK]: 600,
+  [DIALOGS.IMPORT_CARDS]: 700,
+};
+
+export enum UpsertDialogMode {
+  CREATE = 'create',
+  UPDATE = 'update',
+}

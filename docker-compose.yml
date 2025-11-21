@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  dravox:
+    image: dravox/dravox:latest
+    ports:
+      - '80:80'
+      - '3000:3000'
+    env_file:
+      - .env
+    command: '/start.sh'
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - dravox:/app/uploads
+
+  db:
+    image: postgres:16.3-bullseye
+    volumes:
+      - dravox:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${TW_DB_NAME}
+      POSTGRES_USER: ${TW_DB_USERNAME}
+      POSTGRES_PASSWORD: ${TW_DB_PASSWORD}
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.2.5-alpine
+    restart: unless-stopped
+
+  tempo:
+    image: grafana/tempo:latest
+    command: ['-config.file=/etc/tempo.yaml']
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml
+      - tempo:/var/tempo
+    ports:
+      - '127.0.0.1:4318:4318'
+
+  loki:
+    image: grafana/loki:latest
+    ports:
+      - '127.0.0.1:3100:3100'
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - loki:/loki
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - '3001:3000'
+    environment:
+      - GF_SECURITY_ADMIN_USER=${TW_GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${TW_GRAFANA_ADMIN_PASSWORD:-admin}
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+    volumes:
+      - ./grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml
+      - grafana:/var/lib/grafana
+
+volumes:
+  dravox:
+  tempo:
+  loki:
+  grafana:

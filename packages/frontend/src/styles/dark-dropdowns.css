@@ -1,0 +1,47 @@
+/* Dark-mode styles for dropdown portals (non-component-scoped) */
+.dark-dropdown .v-card,
+.dark-dropdown .contact-list-wrapper,
+.dark-dropdown .contact-item {
+  background: #111215 !important;
+  color: #e6eef8 !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+
+.dark-dropdown .contact-item:hover {
+  background: rgba(255,255,255,0.02) !important;
+}
+
+.dark-dropdown .contact-item-selected {
+  background: rgba(100, 181, 246, 0.12) !important;
+}
+
+.dark-dropdown .contact-avatar {
+  background-color: #2b6cb0 !important;
+}
+
+.dark-dropdown .text-grey {
+  color: #9aa4b2 !important;
+}
+
+/* Stronger selectors to override Vuetify internals for list titles and icons */
+.dark-dropdown .v-list,
+.dark-dropdown .v-list-item,
+.dark-dropdown .v-list-item__title,
+.dark-dropdown .v-list-item-title,
+.dark-dropdown .v-list-item .v-list-item-title,
+.dark-dropdown .v-card * {
+  color: #e6eef8 !important;
+}
+
+.dark-dropdown .v-icon,
+.dark-dropdown .v-list-item__prepend,
+.dark-dropdown .v-list-item__prepend * {
+  color: #9fbbe8 !important;
+}
+
+.dark-dropdown .v-text-field input,
+.dark-dropdown .v-text-field .v-field__placeholder {
+  color: #cbd6e3 !important;
+}
+
+
